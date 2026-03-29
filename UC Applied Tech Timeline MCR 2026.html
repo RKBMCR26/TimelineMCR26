@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University College Applied Technologies Course Timeline Commencing Students 2018-2026</title>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+</head>
+<body style="margin:0;padding:0;">
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const Eye = ({ size = 18 }) => (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        );
+
+        const EyeOff = ({ size = 18 }) => (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        );
+
+        const ChevronDown = ({ size = 20 }) => (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        );
+
+        const ChevronUp = ({ size = 20 }) => (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        );
+
+        const coursesData = [
+          {
+            id: 1,
+            name: "Associate Degree in Applied Technologies (Z2F)",
+            shortName: "Z2F",
+            color: "#273C3F",
+            hasSubLanes: true,
+            subLanes: [
+              { name: "Cyber Security", start: 2018, end: 2024, color: "#273C3F" },
+              { name: "Cyber Physical Systems", start: 2018, end: 2020, color: "#415754" },
+              { name: "Industry Automation", start: 2021, end: 2024, color: "#4F787E" },
+              { name: "Equipment Design", start: 2022, end: 2023, color: "#5E7676" }
+            ],
+            periods: [{
+              start: 2018, end: 2024,
+              name: "Associate Degree in Applied Technologies (Z2F)",
+              enrollments: { 2018: 15, 2019: 17, 2020: 22, 2021: 45, 2022: 55, 2023: 49, 2024: 20 },
+              specBreakdown: {
+                2018: [{ name: "Cyber Security", count: 11 }, { name: "Cyber Physical Systems", count: 4 }],
+                2019: [{ name: "Cyber Security", count: 14 }, { name: "Cyber Physical Systems", count: 3 }],
+                2020: [{ name: "Cyber Security", count: 22 }],
+                2021: [{ name: "Cyber Security", count: 41 }, { name: "Industry Automation", count: 4 }],
+                2022: [{ name: "Cyber Security", count: 42 }, { name: "Industry Automation", count: 5 }, { name: "Equipment Design", count: 8 }],
+                2023: [{ name: "Cyber Security", count: 47 }, { name: "Industry Automation", count: 1 }, { name: "Equipment Design", count: 1 }],
+                2024: [{ name: "Cyber Security", count: 16 }, { name: "Industry Automation", count: 4 }]
+              },
+              specializationNotes: {
+                2018: "2 specialisations: Cyber Security, Cyber Physical Systems",
+                2019: "2 specialisations: Cyber Security, Cyber Physical Systems",
+                2020: "Cyber Security only (Cyber Physical Systems also available)",
+                2021: "2 specialisations: Cyber Security, Industry Automation (replaced Cyber Physical Systems)",
+                2022: "3 specialisations: Cyber Security, Industry Automation, Equipment Design (added as Z2M discontinued)",
+                2023: "3 specialisations: Cyber Security, Industry Automation, Equipment Design (Equipment Design ceased intake after 2023)",
+                2024: "Course ceased intake. Commencing numbers are Semester 1 only."
+              }
+            }]
+          },
+          {
+            id: 3,
+            name: "Diploma of Applied Technologies (Z1F)",
+            shortName: "Z1F",
+            color: "#82ABB1",
+            periods: [{
+              start: 2020, end: 2021,
+              name: "Diploma of Applied Technologies (Z1F)",
+              enrollments: { 2020: 5, 2021: 17 }
+            }]
+          },
+          {
+            id: 5,
+            name: "UG Certificate in Applied Technologies (Z0Q)",
+            shortName: "Z0Q",
+            color: "#536861",
+            periods: [{
+              start: 2021, end: 2026,
+              name: "UG Certificate in Applied Technologies (Z0Q)",
+              enrollments: { 2021: 31, 2022: 247, 2023: 108, 2024: 16, 2025: 2, 2026: 22 }
+            }]
+          },
+          {
+            id: 6,
+            name: "Diploma of Applied Technologies (Specialisation) (Z1Q)",
+            shortName: "Z1Q",
+            color: "#7E9992",
+            periods: [{
+              start: 2024, end: 2026,
+              name: "Diploma Applied Technologies (Specialisation) (Z1Q)",
+              enrollments: { 2024: 6, 2025: 64, 2026: 23 },
+              specBreakdown: {
+                2024: [{ name: "Cyber Security", count: 5 }, { name: "Advanced Manufacturing", count: 1 }],
+                2025: [
+                  { name: "Cyber Security", count: 36 },
+                  { name: "Advanced Manufacturing", count: 11 },
+                  { name: "ICT", count: 13 },
+                  { name: "Fermentation", count: 2 },
+                  { name: "Sustainable Business", count: 1 },
+                  { name: "Extractive Industries", count: 1 }
+                ],
+                2026: [
+                  { name: "Cyber Security", count: 10 },
+                  { name: "Advanced Manufacturing", count: 8 },
+                  { name: "ICT", count: 5 }
+                ]
+              },
+              specializationNotes: {
+                2025: "Specialisations reduced from 6 to 3 in Semester 2 (Cyber Security, Advanced Manufacturing, ICT)"
+              }
+            }]
+          }
+        ];
+
+        const CourseTimeline = () => {
+          const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+          const [visibleCourses, setVisibleCourses] = useState(coursesData.map(c => c.id));
+          const [selectedCourse, setSelectedCourse] = useState(null);
+          const [expandedYear, setExpandedYear] = useState(null);
+
+          const toggleCourse = (courseId) => {
+            setVisibleCourses(prev =>
+              prev.includes(courseId) ? prev.filter(id => id !== courseId) : [...prev, courseId]
+            );
+          };
+
+          const handleCourseClick = (courseId, periodIdx) => {
+            if (selectedCourse?.course === courseId && selectedCourse?.period === periodIdx) {
+              setSelectedCourse(null);
+              setExpandedYear(null);
+            } else {
+              setSelectedCourse({ course: courseId, period: periodIdx });
+              setExpandedYear(null);
+            }
+          };
+
+          const getYearPosition = (year) => {
+            const index = years.indexOf(year);
+            return (index / (years.length - 1)) * 100;
+          };
+
+          const getPeriodWidth = (start, end) => getYearPosition(end) - getYearPosition(start);
+
+          const gridLine = (y) => ({ position: "absolute", top: 0, bottom: 0, width: 1, background: "#d1d5db", left: `${getYearPosition(y)}%` });
+
+          return (
+            <div style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", background: "#f9fafb", padding: 24, minHeight: "100vh" }}>
+              <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+                <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8, color: "#1f2937" }}>University College Applied Technologies Course Timeline Commencing Students 2018–2026</h1>
+                <p style={{ color: "#6b7280", marginBottom: 24 }}>Toggle courses on/off and click on a course bar for detailed enrollment and specialisation information</p>
+
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 32 }}>
+                  {coursesData.map(course => (
+                    <button key={course.id} onClick={() => toggleCourse(course.id)}
+                      style={{
+                        backgroundColor: visibleCourses.includes(course.id) ? course.color : "#E5E7EB",
+                        color: visibleCourses.includes(course.id) ? "white" : "#6B7280",
+                        border: "none", display: "flex", alignItems: "center", gap: 8,
+                        padding: "8px 16px", borderRadius: 8, cursor: "pointer", fontSize: 14, fontWeight: 500,
+                        boxShadow: "0 1px 3px rgba(0,0,0,0.12)"
+                      }}>
+                      {visibleCourses.includes(course.id) ? <Eye size={18}/> : <EyeOff size={18}/>}
+                      {course.shortName}
+                    </button>
+                  ))}
+                </div>
+
+                <div style={{ background: "white", borderRadius: 8, boxShadow: "0 1px 3px rgba(0,0,0,0.1)", padding: 24, marginBottom: 24 }}>
+                  <div style={{ position: "relative", height: 32, marginBottom: 32 }}>
+                    {years.map(year => (
+                      <div key={year} style={{
+                        position: "absolute", left: `${getYearPosition(year)}%`, transform: "translateX(-50%)",
+                        fontSize: 13, fontWeight: 600, color: "#6b7280"
+                      }}>{year}</div>
+                    ))}
+                  </div>
+
+                  <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                    {coursesData.filter(c => visibleCourses.includes(c.id)).map(course => (
+                      <div key={course.id}>
+                        <div style={{ display: "flex", alignItems: "center", marginBottom: 8 }}>
+                          <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: "50%", backgroundColor: course.color, marginRight: 8 }}></span>
+                          <span style={{ fontWeight: 600, color: "#374151", fontSize: 13 }}>{course.name}</span>
+                        </div>
+
+                        {course.hasSubLanes ? (
+                          <div>
+                            <div style={{ position: "relative", height: 32, background: "#f9fafb", borderRadius: 4, marginBottom: 4, border: "1px solid #d1d5db" }}>
+                              {years.map(y => <div key={y} style={gridLine(y)}/>)}
+                              <div onClick={() => handleCourseClick(course.id, 0)}
+                                style={{
+                                  position: "absolute", top: 4, bottom: 4, borderRadius: 4, cursor: "pointer",
+                                  backgroundColor: course.color, opacity: 0.3,
+                                  left: `${getYearPosition(course.periods[0].start)}%`,
+                                  width: `${Math.max(getPeriodWidth(course.periods[0].start, course.periods[0].end), 5)}%`,
+                                  display: "flex", alignItems: "center", justifyContent: "center",
+                                  fontSize: 11, color: "#374151", fontWeight: 500
+                                }}>Click for enrollment data</div>
+                            </div>
+                            {course.subLanes.map((sub, idx) => (
+                              <div key={idx} style={{ position: "relative", height: 40, background: "#f3f4f6", borderRadius: 4, marginBottom: 2 }}>
+                                {years.map(y => <div key={y} style={gridLine(y)}/>)}
+                                <div onClick={() => handleCourseClick(course.id, 0)}
+                                  style={{
+                                    position: "absolute", top: 4, bottom: 4, borderRadius: 4, cursor: "pointer",
+                                    backgroundColor: sub.color,
+                                    left: `${getYearPosition(sub.start)}%`,
+                                    width: `${Math.max(getPeriodWidth(sub.start, sub.end), 3)}%`,
+                                    display: "flex", alignItems: "center", justifyContent: "center",
+                                    color: "white", fontSize: 11, fontWeight: 500
+                                  }}>{sub.name}</div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div style={{ position: "relative", height: 56, background: "#f3f4f6", borderRadius: 4 }}>
+                            {years.map(y => <div key={y} style={gridLine(y)}/>)}
+                            {course.periods.map((period, pIdx) => (
+                              <div key={pIdx} onClick={() => handleCourseClick(course.id, pIdx)}
+                                style={{
+                                  position: "absolute", top: 8, bottom: 8, borderRadius: 4, cursor: "pointer",
+                                  backgroundColor: course.color,
+                                  left: `${getYearPosition(period.start)}%`,
+                                  width: `${Math.max(getPeriodWidth(period.start, period.end), 5)}%`,
+                                  display: "flex", alignItems: "center", justifyContent: "center",
+                                  color: "white", fontSize: 12, fontWeight: 500,
+                                  opacity: selectedCourse?.course === course.id && selectedCourse?.period === pIdx ? 1 : 0.9
+                                }}>
+                                {course.shortName}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {selectedCourse && coursesData.filter(c => c.id === selectedCourse.course).map(course => {
+                  const period = course.periods[selectedCourse.period];
+                  return (
+                    <div key={course.id} style={{ background: "white", borderRadius: 8, boxShadow: "0 1px 3px rgba(0,0,0,0.1)", padding: 24 }}>
+                      <h3 style={{ fontSize: 22, fontWeight: 700, marginBottom: 16, color: "#1f2937" }}>{course.name}</h3>
+                      <h4 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12, color: "#374151" }}>Commencing Enrolments by Year</h4>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                        {Object.entries(period.enrollments).map(([year, count]) => (
+                          <div key={year} style={{ border: "1px solid #e5e7eb", borderRadius: 8, padding: 16 }}>
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                                <span style={{ fontSize: 16, fontWeight: 700, color: "#374151" }}>{year}</span>
+                                <span style={{ fontSize: 22, fontWeight: 700, color: course.color }}>
+                                  {count} {count === 1 ? "student" : "students"}
+                                </span>
+                              </div>
+                              {(period.specBreakdown?.[year] || period.specializationNotes?.[year]) && (
+                                <button onClick={() => setExpandedYear(expandedYear === year ? null : year)}
+                                  style={{ display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", cursor: "pointer", color: "#6b7280", fontSize: 13, fontWeight: 500 }}>
+                                  {period.specBreakdown?.[year] ? "Specialisations" : "Details"}
+                                  {expandedYear === year ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}
+                                </button>
+                              )}
+                            </div>
+                            {expandedYear === year && (
+                              <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid #e5e7eb" }}>
+                                {period.specBreakdown?.[year] && (
+                                  <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(period.specBreakdown[year].length, 3)}, 1fr)`, gap: 12, marginBottom: period.specializationNotes?.[year] ? 12 : 0 }}>
+                                    {period.specBreakdown[year].map((spec, idx) => (
+                                      <div key={idx} style={{ background: "#f9fafb", borderRadius: 4, padding: 12 }}>
+                                        <div style={{ fontSize: 13, color: "#6b7280" }}>{spec.name}</div>
+                                        <div style={{ fontSize: 20, fontWeight: 700, color: course.color }}>{spec.count}</div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                                {period.specializationNotes?.[year] && (
+                                  <div style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 4, padding: 16, fontSize: 13, color: "#374151" }}>
+                                    {period.specializationNotes[year]}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(CourseTimeline));
+    </script>
+</body>
+</html>
